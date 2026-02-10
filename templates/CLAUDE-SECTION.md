@@ -59,13 +59,13 @@ The user may want to create design assets using Claude's capabilities, or provid
 **If the user asks Claude to generate/create a logo, icon, or design:**
 1. Create SVG assets directly — write the SVG markup to `docs/proposals/assets/`
 2. For logos: create both light and dark variants if the current design has both
-3. To test it live: copy the asset into the project's public/static directory (replacing the current logo) and tell the user to refresh
+3. To test it live: copy the asset into `{{PUBLIC_DIR}}` (replacing the current logo) and tell the user to refresh
 4. Keep the original files untouched on master — the branch has the swap
 
 **If the user provides their own image file:**
 The user will reference a file on their computer by path (e.g., "use the logo at Downloads\new-logo.svg").
 1. Read the file from the path they provide and copy it to `docs/proposals/assets/` with a descriptive name
-2. To test it live: copy into the project's public/static directory and update any references in the components
+2. To test it live: copy into `{{PUBLIC_DIR}}` and update any references in the components
 3. Tell the user to refresh their browser to see it
 
 **When proposing an asset change:**
@@ -108,19 +108,19 @@ The user may annotate screenshots using Edge's built-in capture tool (Ctrl+Shift
 ### First-time setup (run once per machine)
 If the project was just cloned and hasn't been set up yet (no `node_modules/` or no `.env.local`):
 1. Copy `.env.example` to `.env.local` if it doesn't exist
-2. Ask the user for any required credentials (or say "ask {{LEAD_DEV_NAME}} for the credentials") and fill them in
+{{CREDENTIAL_STEP}}
 3. Check if Docker is running: `docker info` — if not, tell the user to open Docker Desktop
 4. Start the database: `{{DB_START_CMD}}` — wait 5 seconds for it to be ready
 5. Install dependencies: `{{INSTALL_CMD}}`
 6. Set up the database schema: `{{DB_SETUP_CMD}}`
-7. Seed the database with sample data if a seed script exists
+{{SEED_STEP}}
 8. Confirm setup is complete and explain that the local site is a full working copy of the real app
 
 ### Session start
 At the beginning of every session, always:
 1. `git pull origin master` to get latest
 2. `{{INSTALL_CMD}}` (in case dependencies changed) — only if package.json/lock file changed since last pull
-3. Check if the dev server is running: try `curl -s http://localhost:{{DEV_SERVER_PORT}}/api/health`
+3. Check if the dev server is running: try `curl -s http://localhost:{{DEV_SERVER_PORT}}{{HEALTH_CHECK_URL}}`
 4. If not running, start it in the background: `{{DEV_SERVER_START_CMD}} &`
 5. Once healthy, open in Edge (for annotation support): `start msedge http://localhost:{{DEV_SERVER_PORT}}` (Windows) or `open http://localhost:{{DEV_SERVER_PORT}}` (Mac)
 6. Ask what the user wants to work on today
@@ -132,9 +132,4 @@ After making code changes:
 3. Keep iterating until they're happy before proposing
 
 ### Key design files
-<!-- Customize this list for your project -->
-- `src/styles/` — global styles
-- `src/components/` — UI components
-- `src/layouts/` — page layouts
-- `public/` — logos and static images
-- `tailwind.config.*` — Tailwind theme config (if using Tailwind)
+{{DESIGN_FILES_BLOCK}}
